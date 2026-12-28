@@ -1,0 +1,64 @@
+{
+  "NazevNemocnice": "O4V - Změny v průběhu plánovaného období (4 týdny)",
+  "PocetDni": 28,
+  "PocatecniDenVTydnu": 1,
+  "PocetLekaruDenniVsedni": 3,
+  "PocetLekaruDenniVikend": 2,
+  "PocetLekaruNocniVsedni": 2,
+  "PocetLekaruNocniVikend": 2,
+  "MaxJednaSmenaDenne": true,
+  "ZakazDenniPoNocni": false,
+  "PocetVlaken": 4,
+  "Rezim": "LIMIT",
+  "LimitReseni": 1,
+  "TimeoutSekund": 30,
+  "PozadavkyAtestaci": [],
+  "Vztahy": [
+    {
+      "Typ": "SPOLU_POUZE_O_VIKENDU",
+      "Lekar1": "Eva",
+      "DalsiLekari": ["Filip"]
+    }
+  ],
+  "Lekari": [
+    {
+      "Jmeno": "Adam",
+      "ZakazaneKonkretniDny": [8, 9, 10, 11, 12, 13, 14]
+    },
+    {
+      "Jmeno": "Barbora",
+      "ZakazaneDnyVTydnu": [1],
+      "PovoleneVyjimkyDny": [22]
+    },
+    {
+      "Jmeno": "Cyril",
+      "ZakazaneNocniKonkretniDny": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
+    },
+    {
+      "Jmeno": "David",
+      "MaxSmenCelkem": 8
+    },
+    {
+      "Jmeno": "Eva"
+    },
+    {
+      "Jmeno": "Filip"
+    },
+    {
+      "Jmeno": "Gabriela",
+      "MaxDnuVSledu": 3
+    },
+    {
+      "Jmeno": "Hana",
+      "MinDennichZaTyden": 1
+    },
+    {
+      "Jmeno": "Ivan",
+      "Preference": "NOCNI"
+    },
+    {
+      "Jmeno": "Jana",
+      "Preference": "DENNI"
+    }
+  ]
+}

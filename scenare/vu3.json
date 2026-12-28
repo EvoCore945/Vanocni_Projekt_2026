@@ -1,0 +1,72 @@
+{
+  "NazevNemocnice": "VU3 - Kvalifikace a vztahy mezi lékaři",
+  "PocetDni": 7,
+  "PocatecniDenVTydnu": 1,
+  "PocetLekaruDenniVsedni": 2,
+  "PocetLekaruDenniVikend": 2,
+  "PocetLekaruNocniVsedni": 2,
+  "PocetLekaruNocniVikend": 2,
+  "MaxJednaSmenaDenne": true,
+  "ZakazDenniPoNocni": false,
+  "PocetVlaken": 4,
+  "Rezim": "LIMIT",
+  "LimitReseni": 10,
+  "TimeoutSekund": 30,
+  "PozadavkyAtestaci": [
+    {
+      "Atestace": "Chirurgie",
+      "MinimalniPocet": 1,
+      "TypSmeny": "OBE"
+    }
+  ],
+  "Vztahy": [
+    {
+      "Typ": "MUSI_S_JEDNIM_Z",
+      "Lekar1": "David",
+      "DalsiLekari": ["Adam", "Gabriela"]
+    },
+    {
+      "Typ": "NESMI_SPOLU",
+      "Lekar1": "Barbora",
+      "DalsiLekari": ["Cyril"]
+    }
+  ],
+  "Lekari": [
+    {
+      "Jmeno": "Adam",
+      "Atestace": ["Chirurgie"]
+    },
+    {
+      "Jmeno": "Barbora",
+      "Atestace": ["Chirurgie"]
+    },
+    {
+      "Jmeno": "Cyril",
+      "Atestace": ["Chirurgie"]
+    },
+    {
+      "Jmeno": "David",
+      "Atestace": []
+    },
+    {
+      "Jmeno": "Eva",
+      "Atestace": [],
+      "ZakazaneDnyVTydnu": [2, 4]
+    },
+    {
+      "Jmeno": "Filip",
+      "Atestace": [],
+      "ZakazaneDnyVTydnu": [6, 7]
+    },
+    {
+      "Jmeno": "Gabriela",
+      "Atestace": ["Chirurgie", "IntenzivniMedicina"],
+      "ZakazDvouNocnichPoSobe": true
+    },
+    {
+      "Jmeno": "Hana",
+      "Atestace": ["Anesteziologie"],
+      "PouzeDenni": true
+    }
+  ]
+}

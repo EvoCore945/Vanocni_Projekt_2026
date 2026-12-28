@@ -1,0 +1,21 @@
+{
+  "NazevNemocnice": "VO1 - Jednoduché plánování",
+  "PocetDni": 2,
+  "PocatecniDenVTydnu": 1,
+  "PocetLekaruDenniVsedni": 1,
+  "PocetLekaruDenniVikend": 1,
+  "PocetLekaruNocniVsedni": 1,
+  "PocetLekaruNocniVikend": 1,
+  "MaxJednaSmenaDenne": true,
+  "ZakazDenniPoNocni": false,
+  "PocetVlaken": 2,
+  "Rezim": "BEZ_OMEZENI",
+  "LimitReseni": 10,
+  "TimeoutSekund": 30,
+  "PozadavkyAtestaci": [],
+  "Vztahy": [],
+  "Lekari": [
+    { "Jmeno": "Adam" },
+    { "Jmeno": "Barbora" }
+  ]
+}

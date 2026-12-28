@@ -1,0 +1,39 @@
+{
+  "NazevNemocnice": "VT2 - Individuální dostupnost lékařů",
+  "PocetDni": 7,
+  "PocatecniDenVTydnu": 1,
+  "PocetLekaruDenniVsedni": 1,
+  "PocetLekaruDenniVikend": 1,
+  "PocetLekaruNocniVsedni": 1,
+  "PocetLekaruNocniVikend": 1,
+  "MaxJednaSmenaDenne": true,
+  "ZakazDenniPoNocni": true,
+  "PocetVlaken": 4,
+  "Rezim": "BEZ_OMEZENI",
+  "LimitReseni": 10,
+  "TimeoutSekund": 30,
+  "PozadavkyAtestaci": [],
+  "Vztahy": [],
+  "Lekari": [
+    {
+      "Jmeno": "Adam",
+      "ZakazaneDnyVTydnu": [1, 3]
+    },
+    {
+      "Jmeno": "Barbora",
+      "ZakazaneDnyVTydnu": [6, 7]
+    },
+    {
+      "Jmeno": "Cyril",
+      "PouzeNocni": true
+    },
+    {
+      "Jmeno": "David",
+      "MinSmenCelkem": 2
+    },
+    {
+      "Jmeno": "Eva",
+      "MaxSmenCelkem": 3
+    }
+  ]
+}

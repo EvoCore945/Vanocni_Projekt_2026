@@ -1,0 +1,11 @@
+# Visual Studio a .NET build soubory
+bin/
+obj/
+.vs/
+*.user
+*.suo
+
+# Vygenerovane logy a vystupy programu
+log_*.txt
+vystup_*.html
+vystup_*.txt
