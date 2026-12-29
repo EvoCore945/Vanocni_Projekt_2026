@@ -128,6 +128,19 @@ namespace Vanocni_Projekt_hofman
 
             logger.Zapis("PLANOVAC", $"Spouštím výpočet pro '{konfig.NazevNemocnice}' | Režim: {konfig.Rezim} | Vláken: {konfig.PocetVlaken}");
 
+            // 0. Rychlá předběžná kontrola – pokud zadání už na pohled nejde splnit (např. R5X v pátek),
+            // ukončíme výpočet okamžitě a neztrácíme čas prohledáváním milionů slepých větví.
+            List<string> problemy = Validator.ProvedPredbeznouKontrolu(konfig);
+            if (problemy.Count > 0)
+            {
+                Bezi = false;
+                Dokonceno = true;
+                stopky.Stop();
+                DuvodUkonceni = $"Nelze sestavit (předběžná kontrola: {problemy[0]})";
+                logger.Zapis("PLANOVAC", DuvodUkonceni);
+                return;
+            }
+
             // Pokud je nastaven režim TIMEOUT, naplánujeme automatické zrušení po X sekundách
             if (konfig.Rezim == RezimVypoctu.TIMEOUT && konfig.TimeoutSekund > 0)
             {
