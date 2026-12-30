@@ -103,55 +103,41 @@ namespace Vanocni_Projekt_hofman
             html.AppendLine("  <meta charset=\"UTF-8\">");
             html.AppendLine($"  <title>Rozpis směn – {BezpecnyHtmlText(konfig.NazevNemocnice)}</title>");
             html.AppendLine("  <style>");
-            html.AppendLine("    body { font-family: Segoe UI, Arial, sans-serif; margin: 24px; background: #f5f7fa; color: #222; }");
-            html.AppendLine("    .karta { background: #fff; border-radius: 10px; padding: 20px; margin-bottom: 24px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }");
-            html.AppendLine("    h1 { margin-top: 0; color: #1a4b84; }");
-            html.AppendLine("    h2 { color: #2c5f9e; border-bottom: 2px solid #e3ebf5; padding-bottom: 6px; }");
-            html.AppendLine("    .info { display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 12px; }");
-            html.AppendLine("    .stitek { background: #eef4fc; border: 1px solid #c9ddf5; border-radius: 6px; padding: 8px 12px; font-size: 14px; }");
-            html.AppendLine("    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 14px; }");
-            html.AppendLine("    th, td { border: 1px solid #d5dde6; padding: 8px 10px; text-align: left; }");
-            html.AppendLine("    th { background: #1a4b84; color: #fff; }");
-            html.AppendLine("    tr.vikend { background: #fff8e6; }");
-            html.AppendLine("    .denni { background: #fff9db; }");
-            html.AppendLine("    .nocni { background: #e8f1fb; }");
-            html.AppendLine("    .tlacitko { background: #1a4b84; color: #fff; border: none; padding: 10px 16px; border-radius: 6px; cursor: pointer; font-size: 14px; }");
-            html.AppendLine("    .tlacitko:hover { background: #133863; }");
-            html.AppendLine("    @media print { body { background: #fff; margin: 0; } .tlacitko { display: none; } .karta { box-shadow: none; border: 1px solid #ccc; } }");
+            html.AppendLine("    body { font-family: Arial, sans-serif; margin: 20px; color: #222; background: #fff; }");
+            html.AppendLine("    h1 { border-bottom: 2px solid #e67e22; padding-bottom: 5px; font-size: 22px; }");
+            html.AppendLine("    h2 { margin-top: 28px; color: #b85c00; font-size: 18px; }");
+            html.AppendLine("    h3 { margin-top: 16px; font-size: 15px; }");
+            html.AppendLine("    p.info { background: #fff7ee; border-left: 4px solid #e67e22; padding: 8px 12px; font-size: 14px; }");
+            html.AppendLine("    table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 14px; }");
+            html.AppendLine("    th, td { border: 1px solid #bbb; padding: 6px 8px; text-align: left; }");
+            html.AppendLine("    th { background: #f3e0cc; }");
+            html.AppendLine("    tr.vikend { background: #fff7ee; }");
+            html.AppendLine("    button { background: #e67e22; color: #fff; border: none; padding: 7px 14px; cursor: pointer; font-size: 14px; }");
+            html.AppendLine("    @media print { button { display: none; } }");
             html.AppendLine("  </style>");
             html.AppendLine("</head>");
             html.AppendLine("<body>");
 
             // Hlavička s přehledem výpočtu
-            html.AppendLine("  <div class=\"karta\">");
-            html.AppendLine($"    <h1>Rozpis služeb – {BezpecnyHtmlText(konfig.NazevNemocnice)}</h1>");
-            html.AppendLine("    <div class=\"info\">");
-            html.AppendLine($"      <div class=\"stitek\"><strong>Období:</strong> {konfig.PocetDni} dnů</div>");
-            html.AppendLine($"      <div class=\"stitek\"><strong>Lékařů:</strong> {konfig.Lekari.Count}</div>");
-            html.AppendLine($"      <div class=\"stitek\"><strong>Režim:</strong> {konfig.Rezim}</div>");
-            html.AppendLine($"      <div class=\"stitek\"><strong>Vlákna:</strong> {konfig.PocetVlaken}</div>");
-            html.AppendLine($"      <div class=\"stitek\"><strong>Nalezeno řešení:</strong> {celkemNalezeno:N0}</div>");
-            html.AppendLine($"      <div class=\"stitek\"><strong>Čas výpočtu:</strong> {casSekund:F2} s</div>");
-            html.AppendLine("    </div>");
-            html.AppendLine("    <button class=\"tlacitko\" onclick=\"window.print()\">Vytisknout rozpis</button>");
-            html.AppendLine("  </div>");
+            html.AppendLine($"  <h1>Rozpis služeb – {BezpecnyHtmlText(konfig.NazevNemocnice)}</h1>");
+            html.AppendLine($"  <p class=\"info\">Období: <b>{konfig.PocetDni} dnů</b> | Lékařů: <b>{konfig.Lekari.Count}</b> | Režim: <b>{konfig.Rezim}</b> | Vlákna: <b>{konfig.PocetVlaken}</b> | Nalezeno řešení: <b>{celkemNalezeno:N0}</b> | Čas: <b>{casSekund:F2} s</b></p>");
+            html.AppendLine("  <button onclick=\"window.print()\">Vytisknout</button>");
 
             if (pocetKZobrazeni == 0)
             {
-                html.AppendLine("  <div class=\"karta\"><h2>Žádný přípustný rozpis nebyl nalezen.</h2></div>");
+                html.AppendLine("  <h2>Žádný přípustný rozpis nebyl nalezen.</h2>");
             }
 
             // Vypíšeme jednotlivé nejlepší rozpisy
             for (int r = 0; r < pocetKZobrazeni; r++)
             {
                 Rozpis rozpis = serazena[r];
-                html.AppendLine("  <div class=\"karta\">");
-                html.AppendLine($"    <h2>Rozpis #{r + 1} (našlo vlákno #{rozpis.NalezenoVlaknem}, skóre preferencí: {rozpis.SkorePreferenci})</h2>");
+                html.AppendLine($"  <h2>Rozpis #{r + 1} (vlákno #{rozpis.NalezenoVlaknem}, skóre preferencí: {rozpis.SkorePreferenci})</h2>");
 
                 // 1. Tabulka rozpisu po dnech
-                html.AppendLine("    <table>");
-                html.AppendLine("      <thead><tr><th>Den</th><th>Den v týdnu</th><th>Denní služba (12 h)</th><th>Noční služba (12 h)</th></tr></thead>");
-                html.AppendLine("      <tbody>");
+                html.AppendLine("  <table>");
+                html.AppendLine("    <thead><tr><th>Den</th><th>Den v týdnu</th><th>Denní služba (12 h)</th><th>Noční služba (12 h)</th></tr></thead>");
+                html.AppendLine("    <tbody>");
 
                 for (int d = 0; d < rozpis.PocetDni; d++)
                 {
@@ -160,16 +146,16 @@ namespace Vanocni_Projekt_hofman
                     string denniText = BezpecnyHtmlText(string.Join(", ", rozpis.DenniSmeny[d]));
                     string nocniText = BezpecnyHtmlText(string.Join(", ", rozpis.NocniSmeny[d]));
 
-                    html.AppendLine($"        <tr{tridaRadku}>");
-                    html.AppendLine($"          <td><strong>Den {d + 1}</strong></td>");
-                    html.AppendLine($"          <td>{nazevDne}{(konfig.JeVikend(d) ? " (víkend)" : "")}</td>");
-                    html.AppendLine($"          <td class=\"denni\">{denniText}</td>");
-                    html.AppendLine($"          <td class=\"nocni\">{nocniText}</td>");
-                    html.AppendLine("        </tr>");
+                    html.AppendLine($"      <tr{tridaRadku}>");
+                    html.AppendLine($"        <td>Den {d + 1}</td>");
+                    html.AppendLine($"        <td>{nazevDne}{(konfig.JeVikend(d) ? " (víkend)" : "")}</td>");
+                    html.AppendLine($"        <td>{denniText}</td>");
+                    html.AppendLine($"        <td>{nocniText}</td>");
+                    html.AppendLine("      </tr>");
                 }
 
-                html.AppendLine("      </tbody>");
-                html.AppendLine("    </table>");
+                html.AppendLine("    </tbody>");
+                html.AppendLine("  </table>");
 
                 // 2. Tabulka férovosti a spokojenosti pro tento rozpis
                 SpocitejStatistikyLekaru(konfig, rozpis, out int[] denniPocty, out int[] nocniPocty, out int[] splnenePref);
@@ -183,32 +169,31 @@ namespace Vanocni_Projekt_hofman
                     if (celkem > maxSmen) maxSmen = celkem;
                 }
 
-                html.AppendLine($"    <h3>Přehled férovosti a spokojenosti (rozdíl min–max: {minSmen} až {maxSmen} směn)</h3>");
-                html.AppendLine("    <table>");
-                html.AppendLine("      <thead><tr><th>Lékař</th><th>Atestace</th><th>Denní</th><th>Noční</th><th>Celkem</th><th>Preference</th><th>Splněno preferencí</th></tr></thead>");
-                html.AppendLine("      <tbody>");
+                html.AppendLine($"  <h3>Přehled počtu směn a preferencí (rozsah: {minSmen} až {maxSmen} směn)</h3>");
+                html.AppendLine("  <table>");
+                html.AppendLine("    <thead><tr><th>Lékař</th><th>Atestace</th><th>Denní</th><th>Noční</th><th>Celkem</th><th>Preference</th><th>Splněno</th></tr></thead>");
+                html.AppendLine("    <tbody>");
 
                 for (int i = 0; i < konfig.Lekari.Count; i++)
                 {
                     Lekar lekar = konfig.Lekari[i];
                     int celkem = denniPocty[i] + nocniPocty[i];
-                    string atestaceText = lekar.Atestace.Count > 0 ? string.Join(", ", lekar.Atestace) : "—";
-                    string prefText = string.IsNullOrEmpty(lekar.Preference) ? "—" : lekar.Preference;
+                    string atestaceText = lekar.Atestace.Count > 0 ? string.Join(", ", lekar.Atestace) : "-";
+                    string prefText = string.IsNullOrEmpty(lekar.Preference) ? "-" : lekar.Preference;
 
-                    html.AppendLine("        <tr>");
-                    html.AppendLine($"          <td><strong>{BezpecnyHtmlText(lekar.Jmeno)}</strong></td>");
-                    html.AppendLine($"          <td>{BezpecnyHtmlText(atestaceText)}</td>");
-                    html.AppendLine($"          <td>{denniPocty[i]}</td>");
-                    html.AppendLine($"          <td>{nocniPocty[i]}</td>");
-                    html.AppendLine($"          <td><strong>{celkem}</strong></td>");
-                    html.AppendLine($"          <td>{prefText}</td>");
-                    html.AppendLine($"          <td>{splnenePref[i]}</td>");
-                    html.AppendLine("        </tr>");
+                    html.AppendLine("      <tr>");
+                    html.AppendLine($"        <td><b>{BezpecnyHtmlText(lekar.Jmeno)}</b></td>");
+                    html.AppendLine($"        <td>{BezpecnyHtmlText(atestaceText)}</td>");
+                    html.AppendLine($"        <td>{denniPocty[i]}</td>");
+                    html.AppendLine($"        <td>{nocniPocty[i]}</td>");
+                    html.AppendLine($"        <td><b>{celkem}</b></td>");
+                    html.AppendLine($"        <td>{prefText}</td>");
+                    html.AppendLine($"        <td>{splnenePref[i]}</td>");
+                    html.AppendLine("      </tr>");
                 }
 
-                html.AppendLine("      </tbody>");
-                html.AppendLine("    </table>");
-                html.AppendLine("  </div>");
+                html.AppendLine("    </tbody>");
+                html.AppendLine("  </table>");
             }
 
             html.AppendLine("</body>");
