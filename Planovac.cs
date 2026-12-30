@@ -68,15 +68,15 @@ namespace Vanocni_Projekt_hofman
         private CancellationTokenSource? zruseni;
 
         // Pole pracovních vláken a jejich živých stavů
-        private Thread[] vlakna = Array.Empty<Thread>();
-        private StavVlakna[] stavyVlaken = Array.Empty<StavVlakna>();
+        private Thread[] vlakna = new Thread[0];
+        private StavVlakna[] stavyVlaken = new StavVlakna[0];
 
         // Výsledky a statistiky výpočtu
         private readonly List<Rozpis> nalezenaReseni = new List<Rozpis>();
         private long celkemNalezenoReseni = 0;
         private long celkemProzkoumanoVetvi = 0;
         private int celkemUkolu = 0;
-        private int dokoncenoUkolu = 0;
+        private long dokoncenoUkolu = 0;
         private readonly Stopwatch stopky = new Stopwatch();
 
         // Aktuální stav plánovače
@@ -173,10 +173,10 @@ namespace Vanocni_Projekt_hofman
                 stavyVlaken[i] = new StavVlakna { CisloVlakna = cisloVlakna, Stav = "Startuje" };
 
                 int index = i;
-                vlakna[i] = new Thread(() => PracujVeVlakne(index));
+                vlakna[i] = new Thread(SpustPracovniVlakno);
                 vlakna[i].Name = $"Vlakno-{cisloVlakna}";
                 vlakna[i].IsBackground = true; // Při ukončení aplikace nezablokuje zavření procesu
-                vlakna[i].Start();
+                vlakna[i].Start(index);
             }
 
             // 3. Spustíme malé dohledové vlákno, které po skončení všech pracovních vláken uzavře statistiky
@@ -296,7 +296,7 @@ namespace Vanocni_Projekt_hofman
             string stavText = Bezi ? (Pozastaveno ? "POZASTAVENO" : "BĚŽÍ") : (Dokonceno ? "DOKONČENO" : "PŘIPRAVENO");
             long reseni = Interlocked.Read(ref celkemNalezenoReseni);
             long vetve = Interlocked.Read(ref celkemProzkoumanoVetvi);
-            int hotovoUkolu = Volatile.Read(ref dokoncenoUkolu);
+            long hotovoUkolu = Interlocked.Read(ref dokoncenoUkolu);
 
             string vystup =
                 $"Stav: {stavText} ({DuvodUkonceni})\n" +
@@ -436,6 +436,17 @@ namespace Vanocni_Projekt_hofman
                     aktualniSkupina.RemoveAt(aktualniSkupina.Count - 1);
                 }
             }
+        }
+
+        /// <summary>
+        /// Pomocná vstupní metoda pro spuštění vlákna s předaným indexem (místo lambda výrazu).
+        /// Proč tu metoda je: Thread.Start(index) předává parametr jako object, tady ho jen převedeme na int
+        /// a zavoláme hlavní metodu PracujVeVlakne.
+        /// </summary>
+        private void SpustPracovniVlakno(object? parametr)
+        {
+            int indexVlakna = (int)parametr!;
+            PracujVeVlakne(indexVlakna);
         }
 
         /// <summary>

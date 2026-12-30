@@ -1,6 +1,7 @@
 # Visual Studio a .NET build soubory
 bin/
 obj/
+publish/
 .vs/
 *.user
 *.suo
