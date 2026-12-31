@@ -11,7 +11,7 @@
 | **Kontakt** | hofman5@spsejecna.cz / zstrafer1232@centrum.cz |
 | **Repozitář** | https://github.com/EvoCore945/Vanocni_Projekt_2026 |
 | **Škola** | SPŠE Ječná |
-| **Datum vypracování** | 28. 12. – 31. 12. 2026 |
+| **Datum vypracování** | Prosinec 2026 |
 
 ---
 
