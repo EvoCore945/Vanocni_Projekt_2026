@@ -8,9 +8,9 @@
 | **Typ projektu** | Školní projekt (Vánoční projekt 2026) |
 | **Autor** | Filip Hofman |
 | **Třída** | C4c |
-| **Kontakt** | zstrafer1232@centrum.cz |
+| **Kontakt** | hofman5@spsejecna.cz / zstrafer1232@centrum.cz |
 | **Repozitář** | https://github.com/EvoCore945/Vanocni_Projekt_2026 |
-| **Škola** | [Doplnit název školy] |
+| **Škola** | SPŠE Ječná |
 | **Datum vypracování** | 28. 12. – 31. 12. 2026 |
 
 ---
